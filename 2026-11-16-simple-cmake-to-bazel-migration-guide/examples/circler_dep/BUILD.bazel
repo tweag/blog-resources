@@ -1,0 +1,15 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "lib_a",
+    srcs = ["lib_a.c"],
+    hdrs = ["lib_a.h"],
+    deps = [":lib_b"],
+)
+
+cc_library(
+    name = "lib_b",
+    srcs = ["lib_b.c"],
+    hdrs = ["lib_b.h"],
+    deps = [":lib_a"],
+)

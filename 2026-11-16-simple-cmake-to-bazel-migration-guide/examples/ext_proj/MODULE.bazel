@@ -1,0 +1,25 @@
+module(name = "hello_world")
+
+bazel_dep(name = "rules_cc", version = "0.2.27")
+bazel_dep(name = "llvm", version = "0.8.26")
+register_toolchains("@llvm//toolchain:all")
+
+bazel_dep(name = "rules_foreign_cc", version = "0.17.0")
+tools = use_extension("@rules_foreign_cc//foreign_cc:extensions.bzl", "tools")
+tools.cmake(version = "3.31.12", mode = "binary")
+
+
+git_repository = use_repo_rule("@bazel_tools//tools/build_defs/repo:git.bzl", "git_repository")
+
+git_repository(
+    name = "zlib_repo",
+    remote = "https://github.com/madler/zlib",
+    commit = "99623ef7097352da7993ba614161fd6a311e046e", # v1.4
+    build_file_content = """
+filegroup(
+    name = "all_srcs",
+    srcs = glob(["**"]),
+    visibility = ["//visibility:public"],
+)
+"""
+)

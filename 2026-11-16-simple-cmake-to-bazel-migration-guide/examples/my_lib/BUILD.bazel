@@ -1,0 +1,21 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+cc_library(
+    name = "impl",
+    srcs = ["impl.c"],
+    hdrs = ["impl.h"],
+)
+
+cc_library(
+    name = "my_lib",
+    srcs = ["my_lib.c"],
+    hdrs = ["my_lib.h"],
+    implementation_deps = ["impl"],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "use_my_lib",
+    srcs = ["use_my_lib.c"],
+    deps = ["my_lib"],
+)

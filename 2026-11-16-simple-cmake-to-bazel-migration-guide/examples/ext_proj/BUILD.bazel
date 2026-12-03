@@ -1,0 +1,20 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "cmake")
+
+cmake(
+    name = "zlib",
+    targets = ["zlibstatic","zlib"],
+    cache_entries = {"ZLIB_BUILD_STATIC":"ON"},
+    lib_source = "@zlib_repo//:all_srcs",
+    # here we use static version to avoid
+    # executable dynamic load system zlib
+    out_static_libs = ["libz.a"],
+)
+
+
+cc_binary(
+    name = "main",
+    srcs = ["main.c"],
+    deps = [":zlib"],
+)

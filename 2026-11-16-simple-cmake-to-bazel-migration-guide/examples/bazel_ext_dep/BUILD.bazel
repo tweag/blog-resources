@@ -1,0 +1,13 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "use_local_repo",
+    srcs = ["main.c"],
+    deps = ["@local_mod//:lib"],
+)
+
+cc_binary(
+    name = "use_http",
+    srcs = ["main.cc"],
+    deps = ["@googletest//:gtest"],
+)
