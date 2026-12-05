@@ -6,4 +6,3 @@ add_library(lib_b SHARED lib_b.h lib_b.c)
 
 target_link_libraries(lib_a lib_b)
 target_link_libraries(lib_b lib_a)
-
