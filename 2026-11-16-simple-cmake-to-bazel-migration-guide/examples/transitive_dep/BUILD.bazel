@@ -7,15 +7,15 @@ cc_library(
 )
 
 cc_library(
-    name = "my_lib",
-    srcs = ["my_lib.c"],
-    hdrs = ["my_lib.h"],
+    name = "lib_pub",
+    srcs = ["lib_pub.c"],
+    hdrs = ["lib_pub.h"],
     implementation_deps = ["impl"],
     visibility = ["//visibility:public"],
 )
 
 cc_binary(
-    name = "use_my_lib",
-    srcs = ["use_my_lib.c"],
-    deps = ["my_lib"],
+    name = "main",
+    srcs = ["main.c"],
+    deps = ["lib_pub"],
 )
