@@ -36,8 +36,9 @@ add_library(zlib STATIC IMPORTED)
 add_dependencies(zlib zlib_proj)
 
 set_target_properties(
-  zlib PROPERTIES IMPORTED_LOCATION "${ZLIB_LIB}" INTERFACE_INCLUDE_DIRECTORIES
-                                                  "${ZLIB_INC}")
+  zlib PROPERTIES
+  IMPORTED_LOCATION "${ZLIB_LIB}"
+  INTERFACE_INCLUDE_DIRECTORIES "${ZLIB_INC}")
 
 add_executable(main main.c)
 target_link_libraries(main zlib)
