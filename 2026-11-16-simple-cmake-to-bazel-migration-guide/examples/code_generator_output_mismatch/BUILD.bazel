@@ -23,7 +23,7 @@ cc_binary(
 
 # demonstrate output file mismatch (and overwrite)
 genrule(
-    name = "output_mismatch",
+    name = "gen_output2",
     srcs = ["input2"],
     outs = ["output_mismatch.c"],
     cmd = """
@@ -33,6 +33,6 @@ genrule(
 )
 
 cc_binary(
-    name = "break_output",
+    name = "output_mismatch",
     srcs = ["output_mismatch.c"],
 )
