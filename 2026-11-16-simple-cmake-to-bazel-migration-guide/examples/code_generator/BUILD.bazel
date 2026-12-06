@@ -1,6 +1,5 @@
 load("@rules_cc//cc:defs.bzl", "cc_binary")
 
-# correct usage
 cc_binary(
     name = "code_generator",
     srcs = ["code_generator.cc"],
@@ -17,39 +16,6 @@ genrule(
 )
 
 cc_binary(
-    name = "use_codegen",
+    name = "main",
     srcs = ["generator_output.c"],
-)
-
-#demonstrate input file mismatch
-
-genrule(
-    name = "input_mismatch",
-    srcs = ["input.mismatch"],
-    outs = ["input_mismatch.c"],
-    cmd = """
-    $(execpath :code_generator) $(execpath input.mismatch) $@
-    """,
-    tools = ["code_generator"],
-)
-
-cc_binary(
-    name = "use_input_mismatch",
-    srcs = ["input_mismatch.c"],
-)
-
-# demonstrate output file mismatch (and overwrite)
-genrule(
-    name = "output_mismatch",
-    srcs = ["input2"],
-    outs = ["output_mismatch.c"],
-    cmd = """
-    $(execpath :code_generator) $(execpath input2) generator_output.c
-    """,
-    tools = ["code_generator"],
-)
-
-cc_binary(
-    name = "use_output_mismatch",
-    srcs = ["output_mismatch.c"],
 )

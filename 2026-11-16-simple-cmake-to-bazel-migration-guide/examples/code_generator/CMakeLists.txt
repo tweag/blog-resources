@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.0)
+cmake_minimum_required(VERSION 3.28)
 project(c_example)
 
 add_executable(code_generator code_generator.cc)
@@ -12,24 +12,15 @@ add_custom_command(
   COMMAND code_generator ${IN_FILE} ${OUT_FILE}
   DEPENDS ${IN_FILE})
 
-add_executable(use_codegen ${OUT_FILE})
+add_executable(main ${OUT_FILE})
 
-# demonstrate input mismatch condition
+# demonstrate the input argument mismatch condition
+
+set(SECOND_OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/second_output.c")
+
 add_custom_command(
-  OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/input_mismatch.c
-  COMMENT "input mismatch example"
-  COMMAND code_generator ${CMAKE_CURRENT_SOURCE_DIR}/input.mismatch
-          ${CMAKE_CURRENT_BINARY_DIR}/input_mismatch.c
-  DEPENDS ${IN_FILE})
+  OUTPUT "${SECOND_OUTPUT}"
+  COMMAND code_generator "input.mismatch" "${SECOND_OUTPUT}"
+  DEPENDS "${IN_FILE}")
 
-add_executable(use_input_mismatch ${CMAKE_CURRENT_BINARY_DIR}/input_mismatch.c)
-
-# demonstrate output mismatch and overwrite
-add_custom_command(
-  OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/output_mismatch.c
-  COMMENT "input mismatch example"
-  COMMAND code_generator ${CMAKE_CURRENT_SOURCE_DIR}/input2 ${OUT_FILE}
-  DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/input2)
-
-add_executable(use_output_mismatch
-               ${CMAKE_CURRENT_BINARY_DIR}/output_mismatch.c)
+add_executable(main2 "${SECOND_OUTPUT}")
