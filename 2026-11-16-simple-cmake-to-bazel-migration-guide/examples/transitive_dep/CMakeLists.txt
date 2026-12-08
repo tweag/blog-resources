@@ -5,14 +5,14 @@ add_library(impl)
 
 target_sources(
   impl
-  INTERFACE impl.h
+  PUBLIC impl.h
   PRIVATE impl.c)
 
 add_library(lib_pub)
 
 target_sources(
   lib_pub
-  INTERFACE lib_pub.h
+  PUBLIC lib_pub.h
   PRIVATE lib_pub.c)
 
 target_link_libraries(lib_pub PRIVATE impl)
