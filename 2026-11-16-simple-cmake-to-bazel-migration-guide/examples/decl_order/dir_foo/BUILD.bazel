@@ -1,0 +1,15 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+cc_library(
+    name = "lib_foo",
+    srcs = ["lib_foo.c"],
+    hdrs = ["lib_foo.h"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "link_bar",
+    srcs = ["link_bar.c"],
+    deps = ["//dir_bar:lib_bar"],
+)

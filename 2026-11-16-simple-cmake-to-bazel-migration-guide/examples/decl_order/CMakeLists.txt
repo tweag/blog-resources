@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.28)
-project(c_example)
+project(decl_order)
 
-add_subdirectory(dir_a)
-add_subdirectory(dir_b)
+add_subdirectory(dir_foo)
+add_subdirectory(dir_bar)

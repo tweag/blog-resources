@@ -1,19 +1,11 @@
 cmake_minimum_required(VERSION 3.28)
 project(transitive_dep)
 
-add_library(impl)
+add_library(impl impl.c)
+target_include_directories(impl PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
-target_sources(
-  impl
-  PUBLIC impl.h
-  PRIVATE impl.c)
-
-add_library(lib_pub)
-
-target_sources(
-  lib_pub
-  PUBLIC lib_pub.h
-  PRIVATE lib_pub.c)
+add_library(lib_pub lib_pub.c)
+target_include_directories(lib_pub PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 target_link_libraries(lib_pub PRIVATE impl)
 

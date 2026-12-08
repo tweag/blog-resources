@@ -1,3 +1,3 @@
 #pragma once
 
-void func_a();
+void func_foo();

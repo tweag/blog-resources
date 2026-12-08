@@ -1,3 +1,3 @@
-#include "lib_b.h"
+#include "lib_bar.h"
 
-int main() { func_b(); }
+int main() { func_bar(); }

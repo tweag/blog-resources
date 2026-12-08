@@ -1,4 +1,4 @@
-#include "lib_b.h"
+#include "lib_bar.h"
 #include <stdio.h>
 
-void func_b() { printf("func_b"); }
+void func_bar() { printf("func_bar"); }

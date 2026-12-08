@@ -1,10 +1,5 @@
-add_library(lib_b)
-target_sources(
-  lib_b
-  INTERFACE lib_b.h
-  PRIVATE lib_b.c)
+add_library(lib_bar lib_bar.c)
+target_include_directories(lib_bar PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
-target_include_directories(lib_b INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
-
-add_executable(use_a use_a.c)
-target_link_libraries(use_a PRIVATE lib_a)
+add_executable(link_foo link_foo.c)
+target_link_libraries(link_foo PRIVATE lib_foo)

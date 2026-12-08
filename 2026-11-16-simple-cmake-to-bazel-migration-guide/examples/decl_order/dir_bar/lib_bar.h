@@ -1,2 +1,2 @@
 #pragma once
-void func_b();
+void func_bar();
