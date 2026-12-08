@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.28)
-project(c_example)
+project(circular_dep)
 
 add_library(static_foo STATIC lib_foo.h lib_foo.c)
 add_library(static_bar STATIC lib_bar.h lib_bar.c)
