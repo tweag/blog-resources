@@ -9,10 +9,10 @@
 -- still admits the impossible cases, which functions working on it must handle.
 module SmartConstructor
   ( Event,
-    rTimestamp,
-    rDocument,
-    rUser,
-    rReason,
+    eTimestamp,
+    eDocument,
+    eUser,
+    eReason,
     mkAdminSecret,
     mkAdminConfidential,
     mkMemberInternal,
@@ -29,10 +29,10 @@ import Optics.Core
 
 data Event where
   Event ::
-    { rTimestamp :: Timestamp,
-      rDocument :: Document,
-      rUser :: User,
-      rReason :: Maybe Reason
+    { eTimestamp :: Timestamp,
+      eDocument :: Document,
+      eUser :: User,
+      eReason :: Maybe Reason
     } ->
     Event
   deriving (Show, Eq)
@@ -59,8 +59,8 @@ mkGuestPublic t g d = Event t (PublicDocument d) (GuestUser g) Nothing
 rReasonAT :: AffineTraversal' Event Reason
 rReasonAT =
   atraversal
-    (\r -> maybe (Left r) Right (rReason r))
-    (\r e -> maybe r (const r {rReason = Just e}) (rReason r))
+    (\r -> maybe (Left r) Right (eReason r))
+    (\r e -> maybe r (const r {eReason = Just e}) (eReason r))
 
 example :: Event
 example = mkGuestPublic Timestamp Guest Public

@@ -21,8 +21,8 @@ data Document where
 
 data Event where
   Event ::
-    { rTimestamp :: Timestamp,
-      rDocument :: Document
+    { eTimestamp :: Timestamp,
+      eDocument :: Document
     } ->
     Event
   deriving (Show, Eq, Generic)
@@ -31,7 +31,7 @@ data Event where
 -- means matching every constructor by hand.
 rReasonAT :: AffineTraversal' Event Reason
 rReasonAT =
-  #rDocument
+  #eDocument
     % atraversal
       ( \case
           AdminDocument _ e _ -> Right e
@@ -48,6 +48,6 @@ rReasonAT =
 example :: Event
 example =
   Event
-    { rTimestamp = Timestamp,
-      rDocument = AdminDocument Admin Reason (Left Secret)
+    { eTimestamp = Timestamp,
+      eDocument = AdminDocument Admin Reason (Left Secret)
     }

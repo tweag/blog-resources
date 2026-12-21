@@ -50,15 +50,15 @@ type family NeedReason (user :: UserLabel) :: Type where
 
 -- The record syntax is purely documentary here: GHC generates no selector for
 -- a field whose type mentions an existential variable, and 'Generic' cannot be
--- derived either, so there are no @#rUser@-style labels to rely on.
+-- derived either, so there are no @#eUser@-style labels to rely on.
 data Event where
   Event ::
     forall user users.
     (user ∈ users) =>
-    { rTimestamp :: Timestamp,
-      rDocument :: Document users,
-      rUser :: User user,
-      rReason :: NeedReason user
+    { eTimestamp :: Timestamp,
+      eDocument :: Document users,
+      eUser :: User user,
+      eReason :: NeedReason user
     } ->
     Event
 
@@ -109,8 +109,8 @@ rReasonAT =
 example :: Event
 example =
   Event
-    { rTimestamp = Timestamp,
-      rDocument = InternalDocument Internal,
-      rUser = MemberUser Member,
-      rReason = Reason
+    { eTimestamp = Timestamp,
+      eDocument = InternalDocument Internal,
+      eUser = MemberUser Member,
+      eReason = Reason
     }

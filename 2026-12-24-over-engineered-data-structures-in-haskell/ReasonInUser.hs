@@ -23,9 +23,9 @@ data User where
 
 data Event where
   Event ::
-    { rTimestamp :: Timestamp,
-      rDocument :: Document,
-      rUser :: User
+    { eTimestamp :: Timestamp,
+      eDocument :: Document,
+      eUser :: User
     } ->
     Event
   deriving (Show, Eq, Generic)
@@ -33,7 +33,7 @@ data Event where
 -- A single hand-written traversal, one level below the root.
 rReasonAT :: AffineTraversal' Event Reason
 rReasonAT =
-  #rUser
+  #eUser
     % atraversal
       ( \case
           AdminUser _ e -> Right e
@@ -51,7 +51,7 @@ rReasonAT =
 example :: Event
 example =
   Event
-    { rTimestamp = Timestamp,
-      rDocument = SecretDocument Secret,
-      rUser = GuestUser Guest
+    { eTimestamp = Timestamp,
+      eDocument = SecretDocument Secret,
+      eUser = GuestUser Guest
     }

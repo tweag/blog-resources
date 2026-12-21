@@ -21,24 +21,24 @@ data User where
 
 data Event where
   Event ::
-    { rTimestamp :: Timestamp,
-      rDocument :: Document,
-      rUser :: User,
-      rReason :: Maybe Reason
+    { eTimestamp :: Timestamp,
+      eDocument :: Document,
+      eUser :: User,
+      eReason :: Maybe Reason
     } ->
     Event
   deriving (Show, Eq, Generic)
 
 rReasonAT :: AffineTraversal' Event Reason
-rReasonAT = #rReason % _Just
+rReasonAT = #eReason % _Just
 
 -- Something to poke at. Nothing stops you from writing a nonsensical value such
 -- as a 'GuestUser' together with @Just Reason@; the type won't complain.
 example :: Event
 example =
   Event
-    { rTimestamp = Timestamp,
-      rDocument = InternalDocument Internal,
-      rUser = GuestUser Guest,
-      rReason = Just Reason
+    { eTimestamp = Timestamp,
+      eDocument = InternalDocument Internal,
+      eUser = GuestUser Guest,
+      eReason = Just Reason
     }
